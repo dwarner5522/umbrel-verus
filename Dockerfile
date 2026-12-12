@@ -4,10 +4,10 @@
 FROM debian:bookworm-slim AS verus
 
 ARG TARGETARCH
-ARG VERUS_VERSION=1.3.0
+ARG VERUS_VERSION=1.3.0-1
 # sha256 of the release .tgz assets on https://github.com/VerusCoin/VerusCoin/releases
-ARG VERUS_SHA256_AMD64=d701089cb0751ef502075fb88deb396769e44be42d39838fba17bc1f715dfff3
-ARG VERUS_SHA256_ARM64=28061fd4bc1f8222b422328988f44e1f69d8a929dd2e131f66767c3f8c7b6521
+ARG VERUS_SHA256_AMD64=8dd1d50641f4e011720509bc56310edbd1b6a4fdbbb91fd30771565c35b03379
+ARG VERUS_SHA256_ARM64=8cf82eff20fdce1b667b87e248be83ce08c80c3e2f9e50133ffea9e715cae49d
 
 RUN apt-get update \
 	&& apt-get install -y --no-install-recommends ca-certificates curl jq \
@@ -33,7 +33,7 @@ RUN set -eux; \
 
 FROM node:22-bookworm-slim
 
-ARG VERUS_VERSION=1.3.0
+ARG VERUS_VERSION=1.3.0-1
 
 # verusd shells out to curl/tar for -bootstrap
 RUN apt-get update \
